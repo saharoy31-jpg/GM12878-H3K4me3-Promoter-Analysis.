@@ -1,0 +1,7 @@
+replicate,group,usable_promoters,mean_methylation_percent,median_methylation_percent,standard_deviation_percent
+1,Positive,11890,20.306,9.910,24.855
+1,Negative,53534,47.492,44.629,26.459
+1,Mixed,11397,17.904,10.333,20.908
+2,Positive,11900,21.313,11.778,24.563
+2,Negative,53511,51.549,50.000,24.958
+2,Mixed,11393,20.003,12.849,21.656

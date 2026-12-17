@@ -1,0 +1,3 @@
+analysis,test,statistic,df,p_value,notes
+Cufflinks_FPKM,Kruskal-Wallis,27696,2,<2.2e-16,Three-group test of log10(FPKM+1); single RNA-seq sample
+Cufflinks_FPKM,Pairwise_Wilcoxon_BH,,,significant_all_pairs,Exact adjusted p-values not in the provided summary

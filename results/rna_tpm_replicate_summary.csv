@@ -1,0 +1,4 @@
+group,matched_genes,mean_tpm_two_replicates,percent_zero_both_replicates
+Positive-only,7715,107.05,28.09
+Negative-only,36949,1.0775,82.28
+Mixed,10478,7.3058,9.75

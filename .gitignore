@@ -1,0 +1,50 @@
+# Raw reads and alignments
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.bam
+*.bai
+*.sam
+*.cram
+*.crai
+*.sra
+*.bw
+*.bigWig
+*.bed.gz
+*.tar.gz
+*.zip
+
+# Genome indexes / intermediate output
+*.ht2
+*.ht2l
+*.bt2
+*.bt2l
+*.fai
+*.fasta
+*.fa
+*.gff3
+*.gtf
+*.vcf.gz
+
+# Local secrets and environments
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+__pycache__/
+*.pyc
+.venv/
+venv/
+.Rhistory
+.Rproj.user/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Large, unreviewed output (review before relaxing)
+raw_data/
+intermediate/
+*.log

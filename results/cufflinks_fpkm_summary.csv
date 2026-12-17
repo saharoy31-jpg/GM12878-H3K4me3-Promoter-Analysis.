@@ -1,0 +1,4 @@
+group,total_classified_genes,matched_genes,unmatched_genes,expressed_fpkm_gt_0,expressed_fraction_of_matched_percent,mean_fpkm,median_fpkm
+Positive-only,11907,7715,4192,5623,72.88,303.371736876215,0.67
+Negative-only,54714,36949,17765,7050,19.08,3.05786191777856,0
+Mixed,11403,10478,925,9578,91.41,20.68,6.735
