@@ -10,18 +10,18 @@
 
 The mixed category reflects heterogeneity in the promoter-associated annotation for a gene and should not be treated as a single experimentally observed promoter state.
 
-## Cufflinks FPKM
+## ENCODE RSEM FPKM (two expression tables)
 
 | Metric | Positive-only | Negative-only | Mixed |
 | --- | ---: | ---: | ---: |
 | Classified genes | 11,907 | 54,714 | 11,403 |
-| Matched to Cufflinks | 7,715 | 36,949 | 10,478 |
+| Matched to RSEM tables | 7,715 | 36,949 | 10,478 |
 | Genes with FPKM>0 | 5,623 | 7,050 | 9,578 |
 | Expressed among matched | 72.88% | 19.08% | 91.41% |
 | Mean FPKM | 303.37 | 3.06 | 20.68 |
 | Median FPKM | 0.67 | 0 | 6.735 |
 
-Kruskal–Wallis: H=27,696, df=2, p<2.2e-16. Pairwise Wilcoxon comparisons reportedly all significant after Benjamini–Hochberg correction. The original per-pair output should be attached before citing exact adjusted p-values.
+Provenance: the [original FPKM plotting script](../scripts/H3K4me3_Project/scripts/fpkm_violin_boxplot.R) reads ENCFF783VBA and ENCFF906LSJ and averages their RSEM FPKM measurements. The [original summary](../results/FPKM_Analysis/FPKM_group_summary.csv) confirms the values above. The independent Cufflinks pipeline is a separate workflow; do not attribute these results to Cufflinks. Previously reported Kruskal–Wallis H=27,696 and pairwise Wilcoxon statistics require original test-output and source confirmation.
 
 **Interpretation:** Negative-only genes have markedly lower steady-state RNA abundance on average, but 7,050 matched genes (19.08%) have FPKM>0. This is **detectable RNA**, not proof of active transcription specifically from an H3K4me3-negative promoter. The positive group's mean far exceeds its median, indicating outlier sensitivity and a strongly skewed distribution. Mixed-group high expression is compatible with several mechanisms including alternative promoter use, which remains unproven.
 
@@ -33,7 +33,7 @@ Kruskal–Wallis: H=27,696, df=2, p<2.2e-16. Pairwise Wilcoxon comparisons repor
 | Mean TPM (two-replicate average) | 107.05 | 1.0775 | 7.3058 |
 | Zero TPM in both replicates | 28.09% | 82.28% | 9.75% |
 
-TPM was taken from two public quantification tables (ENCFF783VBA and ENCFF906LSJ), **not** directly from the single-sample Cufflinks workflow. Do not mix the two measures or use them interchangeably.
+TPM and the FPKM summary above were obtained from the same two public quantification tables (ENCFF783VBA and ENCFF906LSJ), not directly from the single-sample Cufflinks workflow. They are two measures of the same data source, not independent datasets.
 
 ## DNase accessibility and motif analysis
 
@@ -53,10 +53,14 @@ TPM was taken from two public quantification tables (ENCFF783VBA and ENCFF906LSJ
 
 **Interpretation:** Negative-only promoters have higher average DNA methylation in both biological replicates. This pattern is consistent with, but does not prove, a contribution of promoter DNA methylation to reduced gene expression. Actual covariation with expression should be tested with properly matched promoter/gene data.
 
+## Exploratory RNA stability
+
+The uploaded time course includes 12 samples across 0, 2, 8 and 24 hours. The negative-only group has an estimated median half-life of 91.31 h among negative slopes, versus 35.72 h in positive-only and 34.72 h in mixed. Its median fit R² is only 0.074; the median estimate extrapolates well beyond the observation window. Both positive-only and negative-only groups have median slope zero. Therefore, relative RNA stability remains a hypothesis rather than an established explanation. See the [group summary](../results/RNA_Stability/results/statistics/promoter_group_rna_stability_summary.tsv) and [pairwise slope tests](../results/RNA_Stability/results/statistics/promoter_group_pairwise_slope_tests.tsv).
+
 ## Working conclusion
 
 H3K4me3 peak positivity correlates with RNA abundance at group level, while a subset of negative-only genes retain measurable RNA. Investigations of DNase accessibility, candidate motif enrichment, DNA methylation, alternative promoters, other histone marks and RNA stability can help disentangle possible explanations. These are **mechanistic hypotheses**, not established causal findings.
 
 ## Evidence provenance
 
-Values above are extracted from previously supplied project summaries. The current starter package does not contain the underlying BED/FASTQ/BAM, expression tables, motif reports, original statistical code or figures. Verify all statistics from the original exports before formal submission or public release.
+The repository includes original BED, expression, methylation, motif and time-course result exports, figures and scripts. Selected numerical values and source scripts were checked against these uploads. Raw FASTQ/BAM and genome indices are intentionally omitted. Recompute the statistics and verify the complete environment before formal submission or public release.
