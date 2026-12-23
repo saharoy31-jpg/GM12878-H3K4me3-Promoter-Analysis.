@@ -5,7 +5,7 @@
 ## 1. Promoter annotation and H3K4me3 classification
 
 - Human genome assembly: **GRCh38/hg38**.
-- Main promoter window: **2,000 bp upstream and 500 bp downstream** of the transcription start site, strand-aware.
+- The inspected classified BED intervals span **1,500 bp**, consistent with the recorded canonical promoter filename (1,000 bp upstream, 500 bp downstream). The original strand-aware TSS-generation script and reference annotation should be recovered to confirm this for every stage. The earlier 2,000 bp upstream statement is not supported by the inspected BED records.
 - ENCODE H3K4me3 peak intervals were intersected with annotated promoters to classify detectable promoter peak overlap.
 - Recorded gene-level categories: Positive-only (11,907), Negative-only (54,714), Mixed (11,403). Mixed means some assigned promoter intervals are positive while others are negative; preserve transcript/promoter vs gene distinctions.
 - Three recorded primary/validation H3K4me3 peak comparisons were used; the original BED files and their checksums should accompany a final release.
@@ -13,14 +13,22 @@
 
 ## 2. RNA-seq expression analysis
 
+### 2a. Separate raw-read workflow (Cufflinks)
+
 - Public GM12878 RNA-seq source: **SRR3192396** (SRX1603381), paired-end.
 - Reads aligned to GRCh38 with **HISAT2 v2.2.3** and transcript-oriented `--dta` option; sorted BAM processed using **SAMtools**.
 - The recorded alignment summary contained 244,277,283 total alignment records, 236,252,069 mapped records (96.7%), 88.7% properly paired. Alignment records are not necessarily distinct reads or fragments.
 - **Cufflinks v2.2.1** used for FPKM estimation. The original run used per-chromosome processing and a combined cleaned FPKM table; recover exact commands and transcript-to-gene aggregation rules from original scripts.
 - **featureCounts v2.1.1** separately quantified count-based gene expression; CPM>=1 summaries are **not** equivalent to Cufflinks FPKM>0 summaries.
-- For the reported Cufflinks figures, a gene was counted as detected when **FPKM > 0**. This is permissive; perform a sensitivity check using FPKM>=1 (with new counts, not by reusing FPKM>0 totals).
-- Inferential comparison on `log10(FPKM+1)` across three groups used a Kruskal–Wallis test, followed by pairwise Wilcoxon tests with BH multiplicity correction.
-- This Cufflinks analysis included **one RNA-seq sample**, so inferential p-values reflect differences across genes, **not** replicated biological conditions.
+- This raw-read workflow used one RNA-seq sample. The source-verified Cufflinks-specific summary and exact inferential outputs have not been confirmed in the uploaded exports.
+
+### 2b. ENCODE RSEM expression tables (the exported FPKM figures)
+
+- [fpkm_violin_boxplot.R](../scripts/H3K4me3_Project/scripts/fpkm_violin_boxplot.R) explicitly reads ENCFF783VBA and ENCFF906LSJ, extracts gene-level FPKM, removes Ensembl version suffixes, merges the two tables and calculates the mean of available FPKM measurements per gene.
+- Unique classified gene IDs are matched to the expression table. Unmatched IDs are missing, not zero expression.
+- The reported FPKM group table uses mean FPKM >0 as a permissive detection criterion and plots log10(mean FPKM+1). Sensitivity at FPKM>=1 should be checked separately.
+- **Do not attribute** 303.37, 3.06 and 20.68 mean FPKM, or 7,050 detected negative-only genes, to Cufflinks. These values come from the ENCODE RSEM exports.
+- The previously reported Kruskal–Wallis and Wilcoxon results require source and exact-output verification before formal citation.
 
 ## 3. DNase accessibility
 
@@ -45,9 +53,13 @@
 - Analyze biological replicates separately before comparing agreement. Missing qualifying CpGs must remain NA rather than zero percent methylation.
 - Methylation group summaries in this repository are descriptive unless statistical results are attached.
 
-## 6. Pending/partially documented extensions
+## 6. Relative RNA abundance dynamics
 
-- RNA stability and half-life estimation: not presented as completed results in this package.
+- Uploaded verified metadata describes the GM12878 Actinomycin-D time course at 0, 2, 8 and 24 hours with three samples at each time point (12 total).
+- DESeq2 median-ratio size factors (with poscounts fallback) normalize the count matrix. The original scripts estimate gene-wise trends from log2(normalized abundance +1) over all 12 samples; a relative half-life estimate is calculated as -1/slope only for negative slopes.
+- Without confirmed external spike-in calibration, normalized trends do not establish absolute decay. Weak fits, zero slopes and extrapolations beyond 24 hours require careful interpretation. See the [original sample metadata](../results/RNA_Stability/results/final/verified_sample_metadata.tsv) and [group summary](../results/RNA_Stability/results/statistics/promoter_group_rna_stability_summary.tsv).
+
+## 7. Pending/partially documented extensions
 - H3K27ac/H3K27me3/H3K9me3 signal analysis: avoid claiming verified results before supplying analysis output.
 
 ## Scientific limitations
