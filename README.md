@@ -140,7 +140,7 @@ H3K4me3 peak-positive promoter-associated genes generally show greater RNA abund
 | [docs/](docs/) | Methodology, interpretation and release guidance |
 | [data/](data/) | Dataset accession inventory and provenance |
 
-See [Methods](docs/METHODS.md), [Results and interpretation](docs/RESULTS_AND_INTERPRETATION.md), and [Data sources](data/DATA_SOURCES.md).
+See [Methods](docs/METHODS.md), [Results and interpretation](docs/RESULTS_AND_INTERPRETATION.md), [Data sources](data/DATA_SOURCES.md), and the [Reproducibility and execution guide](docs/REPRODUCIBILITY.md).
 
 ## Tools and reproducibility
 
