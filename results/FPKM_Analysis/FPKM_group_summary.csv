@@ -1,0 +1,4 @@
+"Group","Total_genes","Matched_genes","Unmatched_genes","Coverage_percent","Expressed_genes","Mean_FPKM","Median_FPKM"
+"H3K4me3-positive",11907,7715,4192,64.79,5623,303.371736876215,0.67
+"H3K4me3-negative",54714,36949,17765,67.53,7050,3.05786191777856,0
+"Mixed",11403,10478,925,91.89,9578,20.6800620347395,6.735

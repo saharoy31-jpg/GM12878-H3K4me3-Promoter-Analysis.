@@ -1,0 +1,4 @@
+Group_1	Group_2	N_group_1	N_group_2	Median_slope_group_1	Median_slope_group_2	Wilcoxon_p_value	Wilcoxon_p_adjusted_BH
+Positive_only	Negative_only	7715	36949	0	0	0.00942318609334391	0.00942318609334391
+Positive_only	Mixed	7715	10478	0	-0.00311131126401416	2.13664264162836e-10	3.20496396244254e-10
+Negative_only	Mixed	36949	10478	0	-0.00311131126401416	4.8540876416761e-20	1.45622629250283e-19
